@@ -1,10 +1,8 @@
 # Скопируй в central-publishing.properties (в .gitignore) ИЛИ перенеси строки в ~/.gradle/gradle.properties
 #
 # === 1) Регистрация в Maven Central (один раз) ===
-# https://central.sonatype.com/ — создай namespace (часто io.github.1111andgrocks в нижнем регистре).
-# Если одобрят только io.github.*, в корневом gradle.properties поменяй:
-#   grocksAds.mavenGroup=io.github.1111andgrocks
-# и сделай то же у интеграторов в implementation("...")
+# https://central.sonatype.com/ — namespace должен совпадать с sickAds.mavenGroup в gradle.properties
+# (сейчас io.github.sickads). Если Sonatype одобрит другой groupId — поменяй там и в gradle.properties.
 #
 # === 2) Токен Central Portal (не пароль от сайта) ===
 # https://central.sonatype.org/publish/generate-portal-token/
@@ -29,7 +27,7 @@ mavenCentralPassword=token_password_из_портала
 #   echo test | gpg --armor --local-user YOUR_KEY_ID --sign > /dev/null
 #
 # Вариант 0 (удобно на Mac): после генерации ключа — достаточно установленного gnupg и gpg-agent с паролем.
-# В grocks-ads/build.gradle включён useGpgCmd(), если НЕ заданы signing.secretKeyRingFile и signingInMemoryKey —
+# В sickads/build.gradle.kts включён useGpgCmd(), если НЕ заданы signing.secretKeyRingFile и signingInMemoryKey —
 # отдельные строки signing ниже не нужны. Если gpg не в PATH: signing.gnupg.executable=/opt/homebrew/bin/gpg
 #
 # Вариант A — ключ в файле (если есть secring.gpg или экспорт в .gpg):
@@ -47,15 +45,15 @@ mavenCentralPassword=token_password_из_портала
 #
 # Дока плагина: https://vanniktech.github.io/gradle-maven-publish-plugin/central/
 #
-# === 4) Публикация (с машины, где есть исходники grocks-ads/) ===
+# === 4) Публикация (с машины, где есть JDK 17+ и заполнен central-publishing.properties) ===
 # Нужен JDK 17+ (если в терминале «Unable to locate a Java Runtime»):
 #   brew install openjdk@17 && export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 # Через скрипт (рекомендуется — подставляет секреты в ORG_GRADLE_PROJECT_* для Gradle):
 #   chmod +x publish-to-maven-central.sh
-#   ./publish-to-maven-central.sh :grocks-ads:publishToMavenCentral
+#   ./publish-to-maven-central.sh :sickads:publishToMavenCentral
 # Или вручную: те же ключи в ~/.gradle/gradle.properties либо -P mavenCentralUsername=...
 #
-# При automaticRelease=true (в grocks-ads/build.gradle.kts) задача сама доводит релиз до Central
+# При automaticRelease=true (в sickads/build.gradle.kts) задача сама доводит релиз до Central
 # после валидации Sonatype. Появление на https://repo1.maven.org может занять 10–30 минут.
 #
 # Плагин com.vanniktech.maven.publish 0.34+ публикует через Central Portal (старый OSSRH отключён Sonatype).

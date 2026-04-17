@@ -36,19 +36,18 @@ android {
     }
 }
 
-val grocksSdkVersion = findProperty("grocksAds.sdkVersion")?.toString() ?: "0.1.0"
-val grocksMavenGroup = findProperty("grocksAds.mavenGroup")?.toString() ?: "com.grocks.ads"
-val grocksMavenArtifact = findProperty("grocksAds.mavenArtifact")?.toString() ?: "grocks-ads"
-val useLocalSdk =
-    rootProject.projectDir
-        .resolve("grocks-ads/src/main/java/com/grocks/ads/GrocksAds.kt")
-        .exists()
+val sickAdsSdkVersion = findProperty("sickAds.sdkVersion")?.toString() ?: "0.1.0"
+val sickAdsMavenGroup = findProperty("sickAds.mavenGroup")?.toString() ?: "io.github.sickads"
+val sickAdsMavenArtifact = findProperty("sickAds.mavenArtifact")?.toString() ?: "sickads-android"
+val useLocalSdk = rootProject.projectDir
+    .resolve("sickads/src/main/java/com/sickads/ads/SickAds.kt")
+    .exists()
 
 dependencies {
     if (useLocalSdk) {
-        implementation(project(":grocks-ads"))
+        implementation(project(":sickads"))
     } else {
-        implementation("$grocksMavenGroup:$grocksMavenArtifact:$grocksSdkVersion")
+        implementation("$sickAdsMavenGroup:$sickAdsMavenArtifact:$sickAdsSdkVersion")
     }
     implementation(platform("androidx.compose:compose-bom:2024.10.01"))
     implementation("androidx.compose.ui:ui")

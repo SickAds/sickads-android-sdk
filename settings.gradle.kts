@@ -24,7 +24,7 @@ fun loadRootGradleProperties(rootDir: java.io.File): Properties {
     return p
 }
 
-val localSdkMarker = settings.rootDir.resolve("grocks-ads/src/main/java/com/grocks/ads/GrocksAds.kt")
+val localSdkMarker = settings.rootDir.resolve("sickads/src/main/java/com/sickads/ads/SickAds.kt")
 val hasLocalSdkSources = localSdkMarker.exists()
 
 dependencyResolutionManagement {
@@ -38,6 +38,6 @@ dependencyResolutionManagement {
 rootProject.name = "grocks-ads-framework-android"
 include(":example")
 if (hasLocalSdkSources) {
-    include(":grocks-ads")
+    include(":sickads")
 }
 

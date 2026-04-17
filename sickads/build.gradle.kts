@@ -2,11 +2,11 @@ plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.parcelize")
     id("com.vanniktech.maven.publish")
     signing
 }
 
-// Если нет secring / signingInMemoryKey в свойствах — подпись через локальный gpg (агент / ключ по умолчанию).
 signing {
     val keyRing = findProperty("signing.secretKeyRingFile")?.toString()?.trim().orEmpty().isNotEmpty()
     val inMemory = findProperty("signingInMemoryKey")?.toString()?.trim().orEmpty().isNotEmpty()
@@ -15,12 +15,12 @@ signing {
     }
 }
 
-val mavenGroup = findProperty("grocksAds.mavenGroup")?.toString() ?: "com.grocks.ads"
-val mavenArtifact = findProperty("grocksAds.mavenArtifact")?.toString() ?: "grocks-ads"
-val sdkVersion = findProperty("grocksAds.sdkVersion")?.toString() ?: "0.1.0"
+val mavenGroup = findProperty("sickAds.mavenGroup")?.toString() ?: "io.github.sickads"
+val mavenArtifact = findProperty("sickAds.mavenArtifact")?.toString() ?: "sickads-android"
+val sdkVersion = findProperty("sickAds.sdkVersion")?.toString() ?: "0.1.0"
 
 android {
-    namespace = "com.grocks.ads"
+    namespace = "com.sickads.ads"
     compileSdk = 35
 
     defaultConfig {
@@ -63,6 +63,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.startup:startup-runtime:1.2.0")
 }
 
 mavenPublishing {
@@ -70,10 +71,10 @@ mavenPublishing {
     publishToMavenCentral(automaticRelease = true)
     signAllPublications()
     pom {
-        name.set("GrocksAds")
-        description.set("Grocks Ads Android SDK (WebView mediation UI).")
+        name.set("SickAds Android SDK")
+        description.set("SickAds Android SDK — WebView mediation UI with frequency-cap and track API.")
         inceptionYear.set("2026")
-        url.set("https://github.com/1111andGRocks/AdsSDK-Android")
+        url.set("https://github.com/SickAds/sickads-android-sdk")
         licenses {
             license {
                 name.set("The Apache License, Version 2.0")
@@ -83,15 +84,15 @@ mavenPublishing {
         }
         developers {
             developer {
-                id.set("1111andGRocks")
-                name.set("1111andGRocks")
-                url.set("https://github.com/1111andGRocks/")
+                id.set("SickAds")
+                name.set("SickAds")
+                url.set("https://github.com/SickAds/")
             }
         }
         scm {
-            url.set("https://github.com/1111andGRocks/AdsSDK-Android")
-            connection.set("scm:git:git://github.com/1111andGRocks/AdsSDK-Android.git")
-            developerConnection.set("scm:git:ssh://git@github.com/1111andGRocks/AdsSDK-Android.git")
+            url.set("https://github.com/SickAds/sickads-android-sdk")
+            connection.set("scm:git:git://github.com/SickAds/sickads-android-sdk.git")
+            developerConnection.set("scm:git:ssh://git@github.com/SickAds/sickads-android-sdk.git")
         }
     }
 }
